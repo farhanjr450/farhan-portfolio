@@ -134,7 +134,7 @@ export default function App() {
       <main>
         <section className="hero page-shell" id="home">
           <div className="hero-copy">
-            <div className="eyebrow"><i className="status-dot" /><span>PORTFOLIO / 2026</span><b />UI/UX DESIGNER</div>
+            <div className="eyebrow"><i className="status-dot" /><span>PORTFOLIO / 2026</span><b />UI/UX & FRONTEND DESIGNER</div>
             <p className="hero-kicker">Independent digital design practice</p>
             <h1>Design with<br /><em>intent.</em></h1>
             <p className="hero-intro">I turn complex product requirements into clear, usable digital experiences.</p>

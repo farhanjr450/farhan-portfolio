@@ -40,16 +40,6 @@ export default function ProjectCard({ project, onViewDetails }) {
           View Details
         </button>
 
-        <a
-          className="project-behance-btn"
-          href={project.behanceLink}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit Behance
-          <ArrowUpRight size={16} />
-        </a>
-
       </div>
 
     </article>
