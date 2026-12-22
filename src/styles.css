@@ -2708,3 +2708,25 @@ body::before {
         transition: none;
     }
 }
+
+/* =========================================================
+   FIX: no sideways scroll / empty space on the right
+========================================================= */
+
+/* lets body clip absolutely positioned decorations (.ambient-a etc.) */
+body {
+    position: relative;
+    overflow-x: clip;
+}
+
+/* clip the rotating orbit and blob around the hero image */
+.hero-visual {
+    overflow-x: clip;
+}
+
+/* .page-shell already adds side gutters on small screens */
+@media (max-width: 800px) {
+    body {
+        padding-inline: 0;
+    }
+}
