@@ -10,10 +10,10 @@ import { credentials, process, projects } from "./data/portfolio";
 import { useEffect, useRef, useState } from "react";
 import ProjectModal from "./components/ProjectModel";
 
-const marqueeItems = [
-  "UI Design", "UX Thinking", "Wireframing", "Prototyping",
-  "Design Systems", "Responsive Layouts", "Developer Handoff", "Frontend Craft"
-];
+// const marqueeItems = [
+//   "UI Design", "UX Thinking", "Wireframing", "Prototyping",
+//   "Design Systems", "Responsive Layouts", "Developer Handoff", "Frontend Craft"
+// ];
 
 const iconMap = {
   search: Search, lightbulb: Lightbulb, pen: PenTool, code: Code2,
@@ -158,13 +158,13 @@ export default function App() {
           </div>
         </section>
 
-        <div className="marquee" aria-hidden="true">
+        {/* <div className="marquee" aria-hidden="true">
           <div className="marquee-track">
             {[...marqueeItems, ...marqueeItems].map((item, i) => (
               <span key={i}>{item}<i>✦</i></span>
             ))}
           </div>
-        </div>
+        </div> */}
 
         <section className="about-section page-shell" id="about">
           <div className="about-panel" data-reveal>
