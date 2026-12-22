@@ -2708,6 +2708,7 @@ body::before {
         transition: none;
     }
 }
+
 /* =========================================================
    FIX: no sideways scroll / empty space on the right
 ========================================================= */
@@ -2740,54 +2741,110 @@ body {
 
 .hero-visual img {
     z-index: 2;
-    mix-blend-mode: normal;   /* multiply let the green show through */
+    mix-blend-mode: normal;
+    /* multiply let the green show through */
     filter: drop-shadow(0 16px 18px rgba(16, 45, 32, 0.18));
 }
 
-/* ---------- Portrait phones and tablets ---------- */
-@media (max-width: 800px) and (orientation: portrait) {
-    .hero-visual {
+/* =========================================================
+   HERO v2: tablet = smaller laptop view, phone = no mockup
+========================================================= */
+
+@media (min-width: 601px) and (max-width: 1100px) {
+    .hero {
         min-height: 0;
-        margin-top: 24px;
-        padding: 24px 0 0;
-        display: flex;
-        flex-wrap: wrap;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
         align-items: center;
-        justify-content: space-between;
-        gap: 14px;
+        gap: 10px;
+        padding-top: 4vw;
+        padding-bottom: 3vw;
+    }
+
+    .hero-copy {
+        padding: 10px 0;
+    }
+
+    .hero h1 {
+        margin-bottom: 2vw;
+        font-size: clamp(42px, 7.2vw, 80px);
+    }
+
+    .eyebrow {
+        font-size: clamp(8px, 0.95vw, 10px);
+        padding: 0.6vw 1vw;
+    }
+
+    .hero-kicker {
+        margin-top: 3vw;
+        font-size: clamp(9px, 1.1vw, 12px);
+    }
+
+    .hero-intro {
+        font-size: clamp(13px, 1.7vw, 18px);
+    }
+
+    .hero-support {
+        font-size: clamp(11px, 1.3vw, 14px);
+    }
+
+    .hero-actions {
+        margin-top: 2.2vw;
+        gap: 1.2vw;
+    }
+
+    .hero-actions .button {
+        flex: 0 0 auto;
+        min-height: clamp(34px, 4vw, 43px);
+        padding-inline: 1.6vw;
+        gap: 1vw;
+        font-size: clamp(11px, 1.2vw, 13px);
+    }
+
+    .hero-footnote {
+        flex-wrap: wrap;
+        gap: 2vw;
+        margin-top: 2.4vw;
+        font-size: clamp(8px, 1vw, 10px);
+    }
+
+    .hero-visual {
+        min-height: 44vw;
+        margin: 0;
     }
 
     .hero-visual img {
-        flex: 0 0 100%;
-        width: 100%;
-        max-width: 620px;
-        margin-inline: auto;
+        width: 112%;
+        max-width: none;
     }
 
-    /* soft panel behind the devices only */
-    .hero-visual::before {
-        z-index: 0;
-        top: 0;
-        left: 0;
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        max-height: 100%;
-        border-radius: 28px;
-        animation: none;
-    }
-
-    .hero-orbit,
-    .floating-note.note-top {
-        display: none;
-    }
-
-    /* note and caption move below the devices */
-    .floating-note,
-    .visual-caption {
-        position: static;
-    }
-
+    /* "scale" shrinks the notes without breaking their float animation */
     .floating-note {
-        animation: none;
+        scale: 0.7;
+        transform-origin: left bottom;
+        bottom: 3vw;
+    }
+
+    .floating-note.note-top {
+        display: flex;
+        transform-origin: right top;
+    }
+
+    .visual-caption {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero h1 {
+        font-size: clamp(44px, 14vw, 76px);
+    }
+
+    .hero-visual {
+        display: none;
     }
 }
