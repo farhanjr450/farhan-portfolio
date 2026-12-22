@@ -150,7 +150,7 @@ export default function App() {
             </div>
           </div>
           <div className="hero-visual">
-            <img src="/images/hero-ui-mockup.png" alt="A desktop and mobile product interface concept" />
+            <img src="/images/hero-mockup.png" alt="A desktop and mobile product interface concept" />
             <div className="hero-orbit" aria-hidden="true" />
             <div className="floating-note"><span className="note-icon"><Sparkles size={17} /></span><span><b>Thoughtful by design</b><small>Clarity in every interaction</small></span></div>
             <div className="floating-note note-top"><span className="note-icon"><span className="status-dot" /></span><span><b>Open to new projects</b><small>Typically replies within a day</small></span></div>
